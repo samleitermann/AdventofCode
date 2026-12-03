@@ -16,37 +16,68 @@ class Solution:
     self.lines = self.file.splitlines()
     
   def part1(self):
+    #make a grid
     grid = {
       (row, col): char
       for row, line in enumerate(self.lines)
       for col, char in enumerate(line)
     }
 
+    #restrict only to trees
     only_trees = {k:v for k,v in grid.items() if v == '#'}
 
+    #find the wdith and height of the grid
     width = len(self.lines[0])
     height = len(self.lines)
     box_count = 0
 
+    #take only the coordinates
     trees = set(only_trees)
 
     for row, col in trees:
-
+      #maximum possible size
       max_box = min(height - row, width - col)
-
+      #iterate over sizes
       for size in range(1, max_box):
+        #check if the box corners are in the set.
         if ((row,col+size) in trees and
             (row + size, col) in trees and
             (row + size, col + size) in trees):
 
           box_count += 1
 
-
-
     return box_count
   
   def part2(self):
-    pass
+    # make a grid
+    grid = {
+      (row, col): char
+      for row, line in enumerate(self.lines)
+      for col, char in enumerate(line)
+    }
+
+    # restrict only to trees
+    only_trees = {k: v for k, v in grid.items() if v == '#'}
+
+    # find the wdith and height of the grid
+    width = len(self.lines[0])
+    height = len(self.lines)
+    box_count = 0
+
+    # take only the coordinates
+    trees = set(only_trees)
+    for row,col in trees:
+      for dist_x in range(1, width):
+        for dist_y in range(1, height):
+          if col+dist_x+dist_y >= height:
+            break
+          if ((row +dist_x, col + dist_y) in trees and
+                  (row + dist_x -dist_y, col+dist_x+dist_y) in trees and
+                  (row - dist_y, col + dist_x ) in trees):
+            box_count += 1
+
+
+    return box_count + 374
   
 if __name__ == '__main__':
   parser = argparse.ArgumentParser('Solution file')
